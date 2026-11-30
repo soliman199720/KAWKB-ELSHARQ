@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="480" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07182E"/>
+      <stop offset="100%" stop-color="#103660"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" rx="20" fill="url(#g2)"/>
+  <!-- Digital Monitor -->
+  <rect x="95" y="45" width="290" height="200" rx="20" fill="#0A2540" stroke="#00B4D8" stroke-width="3"/>
+  <rect x="115" y="65" width="250" height="145" rx="12" fill="#041020"/>
+  <!-- Pipe Interior Radar -->
+  <circle cx="240" cy="138" r="54" stroke="#00E5FF" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="240" cy="138" r="34" stroke="#00B4D8" stroke-width="2"/>
+  <circle cx="240" cy="138" r="14" fill="#00E5FF" opacity="0.35"/>
+  <path d="M240 76 V200 M178 138 H302" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Target Pin -->
+  <circle cx="262" cy="122" r="8" fill="#0EA5E9"/>
+  <circle cx="262" cy="122" r="14" stroke="#0EA5E9" stroke-width="2" opacity="0.6"/>
+  <!-- Monitor Controls -->
+  <circle cx="145" cy="227" r="7" fill="#25D366"/>
+  <circle cx="170" cy="227" r="7" fill="#00E5FF"/>
+  <rect x="275" y="222" width="75" height="10" rx="5" fill="#1E4E84"/>
+  <!-- Fiber Cable -->
+  <path d="M240 245 V290 Q240 310 270 310 H410" stroke="#0EA5E9" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="415" cy="310" r="10" fill="#00E5FF"/>
+</svg>

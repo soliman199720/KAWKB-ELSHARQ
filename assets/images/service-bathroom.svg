@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="480" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08203E"/>
+      <stop offset="100%" stop-color="#114073"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" rx="20" fill="url(#g4)"/>
+  <!-- Modern Sink Basin -->
+  <path d="M110 130 H370 L345 215 Q340 235 315 235 H165 Q140 235 135 215 Z" fill="#EAF6FF" stroke="#90E0EF" stroke-width="3"/>
+  <!-- Faucet -->
+  <path d="M240 130 V78 Q240 55 268 55 Q292 55 292 80" stroke="#90E0EF" stroke-width="14" stroke-linecap="round"/>
+  <!-- Flowing Clean Water -->
+  <path d="M292 88 V160" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+  <!-- Drain Pipe Under Sink -->
+  <path d="M240 235 V268 Q240 290 265 290 H390" stroke="#00B4D8" stroke-width="22" stroke-linecap="round"/>
+  <path d="M240 235 V268 Q240 290 265 290 H390" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 10" opacity="0.8"/>
+  <!-- Clean Gleam Stars -->
+  <path d="M135 75 L140 90 L155 95 L140 100 L135 115 L130 100 L115 95 L130 90 Z" fill="#00E5FF"/>
+  <path d="M365 80 L368 89 L377 92 L368 95 L365 104 L362 95 L353 92 L362 89 Z" fill="#25D366"/>
+</svg>

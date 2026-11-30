@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="480" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071B36"/>
+      <stop offset="100%" stop-color="#0E345E"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" rx="20" fill="url(#g3)"/>
+  <!-- Basement Floor & Pit -->
+  <rect x="40" y="250" width="400" height="16" rx="8" fill="#1E4E84"/>
+  <rect x="135" y="130" width="210" height="175" rx="16" fill="#051326" stroke="#00B4D8" stroke-width="2.5"/>
+  <!-- Clean Water Level -->
+  <path d="M140 225 Q190 212 240 225 T340 225 V298 H140 Z" fill="#00B4D8" opacity="0.45"/>
+  <!-- Submersible Pump -->
+  <rect x="200" y="185" width="80" height="90" rx="14" fill="#0F2D54" stroke="#00E5FF" stroke-width="2.5"/>
+  <rect x="215" y="205" width="50" height="10" rx="5" fill="#00E5FF"/>
+  <rect x="215" y="225" width="50" height="10" rx="5" fill="#25D366"/>
+  <!-- Discharge Pipe -->
+  <path d="M240 185 V85 Q240 60 270 60 H400" stroke="#90E0EF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M240 185 V85 Q240 60 270 60 H400" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 10"/>
+  <!-- Sparkles -->
+  <circle cx="170" cy="160" r="5" fill="#25D366"/>
+  <circle cx="315" cy="155" r="4" fill="#00E5FF"/>
+  <circle cx="110" cy="95" r="6" fill="#0EA5E9"/>
+</svg>
