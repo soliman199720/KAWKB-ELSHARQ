@@ -91,122 +91,138 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 7. تأثير النجوم المتلألئة أثناء حركة الماوس أو السكرول على الموبايل
-    initStarTrail();
+    // 7. تأثير الفقاعات المائية عند حركة الماوس أو اللمس بالإصبع
+    initBubbleTrail();
 });
 
-function initStarTrail() {
+function initBubbleTrail() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
     const canvas = document.createElement('canvas');
-    canvas.id = 'starTrailCanvas';
+    canvas.id = 'bubbleScrollCanvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext('2d');
-    const colors = ['#0EA5E9', '#38BDF8', '#7DD3FC', '#0284C7', '#FFFFFF'];
-    const stars = [];
+    const bubbles = [];
+    const MAX_BUBBLES = 18;
     let animRunning = false;
-    let lastMouseTime = 0;
-    let lastScrollTime = 0;
+    let lastPointerTime = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    function spawnStar(x, y, count = 1) {
+    function spawnBubblesAt(x, y, count = 1) {
         for (let i = 0; i < count; i++) {
-            if (stars.length > 75) stars.shift();
-            stars.push({
-                x: x + (Math.random() - 0.5) * 24,
-                y: y + (Math.random() - 0.5) * 24,
-                vx: (Math.random() - 0.5) * 1.4,
-                vy: (Math.random() - 0.5) * 1.4 - 0.4,
-                size: 4 + Math.random() * 6,
-                alpha: 1,
-                rotation: Math.random() * Math.PI,
-                spin: (Math.random() - 0.5) * 0.08,
-                color: colors[Math.floor(Math.random() * colors.length)],
+            if (bubbles.length >= MAX_BUBBLES) bubbles.shift();
+            const radius = 10 + Math.random() * 16;
+
+            bubbles.push({
+                x: x + (Math.random() - 0.5) * 18,
+                y: y + (Math.random() - 0.5) * 18,
+                radius,
+                vy: -(0.9 + Math.random() * 1.4),
+                vxDrift: (Math.random() - 0.5) * 0.45,
+                wobblePhase: Math.random() * Math.PI * 2,
+                wobbleSpeed: 0.03 + Math.random() * 0.04,
+                wobbleAmp: 0.4 + Math.random() * 0.7,
+                alpha: 0.45 + Math.random() * 0.2,
+                fadeRate: 0.012 + Math.random() * 0.006,
             });
         }
+
         if (!animRunning) {
             animRunning = true;
-            requestAnimationFrame(renderStars);
+            requestAnimationFrame(renderBubbles);
         }
     }
 
-    function drawFourPointStar(cx, cy, outerR, rot, color, alpha) {
-        const innerR = outerR * 0.36;
+    function drawBubble(b) {
+        const { x, y, radius: r, alpha } = b;
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(rot);
         ctx.globalAlpha = Math.max(0, alpha);
-        ctx.fillStyle = color;
-        ctx.shadowColor = '#38BDF8';
-        ctx.shadowBlur = 8;
+
+        // تدرج داخلي شفاف يمنح إحساس الفقاعة المائية
+        const grad = ctx.createRadialGradient(
+            x - r * 0.32, y - r * 0.32, r * 0.08,
+            x, y, r
+        );
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+        grad.addColorStop(0.45, 'rgba(125, 211, 252, 0.16)');
+        grad.addColorStop(0.85, 'rgba(14, 165, 233, 0.24)');
+        grad.addColorStop(1, 'rgba(2, 132, 199, 0.42)');
+
         ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-            const r = i % 2 === 0 ? outerR : innerR;
-            const angle = (i * Math.PI) / 4;
-            const px = Math.cos(angle) * r;
-            const py = Math.sin(angle) * r;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
         ctx.fill();
+
+        // إطار خارجي ناعم
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.7)';
+        ctx.stroke();
+
+        // لمعة انعكاس الضوء أعلى يسار الفقاعة
+        ctx.beginPath();
+        ctx.arc(x - r * 0.34, y - r * 0.34, Math.max(1.8, r * 0.22), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.fill();
+
         ctx.restore();
     }
 
-    function renderStars() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = stars.length - 1; i >= 0; i--) {
-            const s = stars[i];
-            s.x += s.vx;
-            s.y += s.vy;
-            s.rotation += s.spin;
-            s.alpha -= 0.022;
-            s.size *= 0.985;
-            if (s.alpha <= 0.02) {
-                stars.splice(i, 1);
+    function renderBubbles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            b.wobblePhase += b.wobbleSpeed;
+            b.x += b.vxDrift + Math.sin(b.wobblePhase) * b.wobbleAmp;
+            b.y += b.vy;
+            b.alpha -= b.fadeRate;
+
+            if (b.alpha <= 0.02 || b.y + b.radius < -15) {
+                bubbles.splice(i, 1);
             } else {
-                drawFourPointStar(s.x, s.y, s.size, s.rotation, s.color, s.alpha);
+                drawBubble(b);
             }
         }
-        if (stars.length > 0) {
-            requestAnimationFrame(renderStars);
+
+        if (bubbles.length > 0) {
+            requestAnimationFrame(renderBubbles);
         } else {
             animRunning = false;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         }
     }
 
     window.addEventListener('mousemove', (e) => {
         const now = performance.now();
-        if (now - lastMouseTime < 28) return;
-        lastMouseTime = now;
-        spawnStar(e.clientX, e.clientY, 1);
+        if (now - lastPointerTime < 100) return;
+        lastPointerTime = now;
+        spawnBubblesAt(e.clientX, e.clientY, 1);
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        const t = e.touches[0];
+        spawnBubblesAt(t.clientX, t.clientY, 1);
     }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
         const now = performance.now();
-        if (now - lastMouseTime < 35 || !e.touches.length) return;
-        lastMouseTime = now;
+        if (now - lastPointerTime < 110 || !e.touches.length) return;
+        lastPointerTime = now;
         const t = e.touches[0];
-        spawnStar(t.clientX, t.clientY, 2);
-    }, { passive: true });
-
-    window.addEventListener('scroll', () => {
-        const now = performance.now();
-        if (now - lastScrollTime < 65) return;
-        lastScrollTime = now;
-        const rx = Math.random() * window.innerWidth;
-        const ry = Math.random() * window.innerHeight;
-        spawnStar(rx, ry, 2);
+        spawnBubblesAt(t.clientX, t.clientY, 1);
     }, { passive: true });
 }

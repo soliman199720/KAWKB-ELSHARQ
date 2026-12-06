@@ -384,8 +384,8 @@ a {
     animation: heroDescEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
 }
 
-/* طبقة النجوم التفاعلية فوق الشاشة */
-#starTrailCanvas {
+/* طبقة الفقاعات المائية أثناء التمرير */
+#bubbleScrollCanvas {
     position: fixed;
     inset: 0;
     width: 100%;
