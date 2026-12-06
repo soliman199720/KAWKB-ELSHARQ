@@ -9,7 +9,7 @@ function render_seo_head($page_meta) {
     $description = htmlspecialchars($page_meta['description'], ENT_QUOTES, 'UTF-8');
     $keywords = htmlspecialchars($page_meta['keywords'], ENT_QUOTES, 'UTF-8');
     $canonical = htmlspecialchars(SITE_URL . ($page_meta['path'] ?? '/'), ENT_QUOTES, 'UTF-8');
-    $og_image = htmlspecialchars(SITE_URL . '/assets/images/hero-plumber.svg', ENT_QUOTES, 'UTF-8');
+    $og_image = htmlspecialchars(SITE_URL . '/assets/images/hero-bg.jpg', ENT_QUOTES, 'UTF-8');
     ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -85,6 +85,17 @@ function render_seo_head($page_meta) {
             'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
             'opens' => '00:00',
             'closes' => '23:59',
+        ],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name' => 'خدمات تركيب الأدوات الصحية وتسليك المجاري في الكويت',
+            'itemListElement' => [
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تركيب الأدوات الصحية في الكويت']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تسليك مجاري وبلاعات بالضغط العالي']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'كشف انسداد المواسير بالكاميرا']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تنظيف وسحب جورة السرداب']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تركيب مضخات الجورة وعقود الصيانة']],
+            ],
         ],
     ];
     ?>
