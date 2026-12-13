@@ -40,8 +40,8 @@ $gov_faqs = [
 ];
 
 $page_meta = [
-    'title' => 'تسليك مجاري ' . $gov_short . ' 24 ساعة | فني صحي وتركيب أدوات صحية - ' . SITE_NAME,
-    'description' => 'أفضل شركة تسليك مجاري في ' . $gov_name . ' (' . $top_areas . ') خدمة 24 ساعة بدون تكسير. تسليك بلاعات بالضغط، ماكينة سبرنج، تنظيف جورة السرداب، وفني تركيب أدوات صحية. اتصل: ' . PHONE_DISPLAY,
+    'title' => 'تسليك مجاري ' . $gov_short . ' ' . PHONE_DISPLAY . ' | فني صحي وتركيب أدوات صحية 24 ساعة',
+    'description' => 'اتصل الآن ' . PHONE_DISPLAY . ' — أفضل شركة تسليك مجاري في ' . $gov_name . ' (' . $top_areas . ') خدمة 24 ساعة بدون تكسير. تسليك بلاعات بالضغط، ماكينة سبرنج، تنظيف جورة السرداب، وفني تركيب أدوات صحية.',
     'keywords' => 'تسليك مجاري ' . $gov_short . ', شركة تسليك مجاري ' . $gov_short . ', فني تسليك مجاري ' . $gov_short . ', فني صحي ' . $gov_short . ', تركيب ادوات صحية ' . $gov_short . ', تسليك بلاعات ' . $gov_short . ', ' . implode(', ', array_map(fn($a) => 'تسليك مجاري ' . $a, array_slice($current_gov['areas'], 0, 8))),
     'path' => $page_file,
     'faqs' => $gov_faqs,

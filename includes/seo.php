@@ -23,6 +23,10 @@ function render_seo_head($page_meta) {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="<?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?>">
     <link rel="canonical" href="<?= $canonical ?>">
+    <link rel="alternate" hreflang="ar-KW" href="<?= $canonical ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= $canonical ?>">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="shortcut icon" href="assets/images/favicon.svg">
 
     <!-- الاستهداف الجغرافي لدولة الكويت -->
     <meta name="geo.region" content="KW">
@@ -60,6 +64,13 @@ function render_seo_head($page_meta) {
         'url' => SITE_URL,
         'telephone' => PHONE_RAW,
         'email' => EMAIL_ADDRESS,
+        'contactPoint' => [
+            '@type' => 'ContactPoint',
+            'telephone' => PHONE_RAW,
+            'contactType' => 'customer service',
+            'areaServed' => 'KW',
+            'availableLanguage' => ['Arabic'],
+        ],
         'image' => $og_image,
         'priceRange' => '$$',
         'address' => [
