@@ -49,6 +49,7 @@ require_once __DIR__ . '/seo.php';
             <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
                 <a href="index.php" class="nav-link <?= is_active_page('index.php') ?>">الرئيسية</a>
                 <a href="services.php" class="nav-link <?= is_active_page('services.php') ?>">خدماتنا</a>
+                <a href="articles.php" class="nav-link <?= is_active_page('articles.php') ?>">المقالات</a>
                 <a href="contact.php" class="nav-link <?= is_active_page('contact.php') ?>">تواصل معنا</a>
                 <a href="tel:<?= PHONE_RAW ?>" class="btn btn-cta nav-cta">
                     <span class="pulse-dot" aria-hidden="true"></span>

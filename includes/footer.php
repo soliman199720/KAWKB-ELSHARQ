@@ -18,6 +18,7 @@
                 <ul class="footer-links">
                     <li><a href="index.php">الرئيسية</a></li>
                     <li><a href="services.php">خدمات تسليك المجاري والأدوات الصحية</a></li>
+                    <li><a href="articles.php">المقالات والنصائح</a></li>
                     <li><a href="index.php#areas">مناطق التغطية في الكويت</a></li>
                     <li><a href="index.php#faq">الأسئلة الشائعة</a></li>
                     <li><a href="contact.php">طلب فني طوارئ</a></li>
