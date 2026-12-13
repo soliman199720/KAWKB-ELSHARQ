@@ -1674,3 +1674,206 @@ a {
         padding: 14px;
     }
 }
+
+
+/* ==========================================================================
+   تبويبات محافظات الكويت + صفحات المناطق + قسم علامات الانسداد
+   ========================================================================== */
+.coverage-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.gov-tabs-wrap {
+    margin-top: 42px;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+}
+
+.gov-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.gov-tab {
+    background: var(--sky-50);
+    color: var(--navy-800);
+    border: 1px solid rgba(14, 165, 233, 0.28);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gov-tab:hover,
+.gov-tab.active {
+    background: var(--sky-500);
+    color: #FFFFFF;
+    border-color: var(--sky-500);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+}
+
+.gov-panel {
+    display: none;
+}
+
+.gov-panel.active {
+    display: block;
+}
+
+.gov-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.gov-panel-head h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--navy-800);
+}
+
+.gov-panel-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+.areas-chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.area-chip {
+    display: inline-block;
+    background: var(--sky-50);
+    color: var(--navy-800);
+    border: 1px solid rgba(14, 165, 233, 0.22);
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+a.area-chip:hover {
+    background: var(--sky-500);
+    color: #FFFFFF;
+    border-color: var(--sky-500);
+    transform: translateY(-2px);
+}
+
+.signs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.sign-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+}
+
+.sign-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sky-400);
+}
+
+.sign-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sky-500), var(--sky-400));
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.sign-card h3 {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--navy-800);
+    margin-bottom: 8px;
+}
+
+.sign-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.breadcrumb a {
+    color: var(--sky-600);
+}
+
+.other-govs-box {
+    margin-top: 44px;
+    text-align: center;
+    padding: 28px;
+    background: var(--sky-50);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+}
+
+.other-govs-box h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--navy-800);
+    margin-bottom: 16px;
+}
+
+.other-govs-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.gov-link-pill {
+    background: #FFFFFF;
+    color: var(--navy-800);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: var(--transition);
+}
+
+.gov-link-pill:hover {
+    background: var(--sky-500);
+    color: #FFFFFF;
+    border-color: var(--sky-500);
+}

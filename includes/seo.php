@@ -54,6 +54,7 @@ function render_seo_head($page_meta) {
         '@context' => 'https://schema.org',
         '@type' => 'Plumber',
         'name' => SITE_NAME,
+        'alternateName' => 'شركة كوكب الشرق لتسليك المجاري وتركيب الأدوات الصحية في الكويت',
         'description' => $description,
         'url' => SITE_URL,
         'telephone' => PHONE_RAW,
@@ -88,10 +89,10 @@ function render_seo_head($page_meta) {
         ],
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
-            'name' => 'خدمات تركيب الأدوات الصحية وتسليك المجاري في الكويت',
+            'name' => 'خدمات تسليك المجاري في الكويت وتركيب الأدوات الصحية',
             'itemListElement' => [
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تسليك مجاري في الكويت بالضغط العالي']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تركيب الأدوات الصحية في الكويت']],
-                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تسليك مجاري وبلاعات بالضغط العالي']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'كشف انسداد المواسير بالكاميرا']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تنظيف وسحب جورة السرداب']],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'تركيب مضخات الجورة وعقود الصيانة']],
@@ -101,6 +102,37 @@ function render_seo_head($page_meta) {
     ?>
     <script type="application/ld+json"><?= json_encode($local_business_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
     <?php
+    // سكيما الموقع WebSite
+    $website_schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => SITE_NAME,
+        'url' => SITE_URL,
+        'inLanguage' => 'ar-KW',
+    ];
+    ?>
+    <script type="application/ld+json"><?= json_encode($website_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+    <?php
+    // سكيما مسار التنقل BreadcrumbList إذا كانت الصفحة فرعية
+    if (!empty($page_meta['breadcrumbs'])) {
+        $breadcrumb_items = [];
+        foreach ($page_meta['breadcrumbs'] as $index => $crumb) {
+            $breadcrumb_items[] = [
+                '@type' => 'ListItem',
+                'position' => $index + 1,
+                'name' => $crumb['name'],
+                'item' => SITE_URL . $crumb['path'],
+            ];
+        }
+        $breadcrumb_schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $breadcrumb_items,
+        ];
+        ?>
+        <script type="application/ld+json"><?= json_encode($breadcrumb_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+        <?php
+    }
     // إضافة سكيمة الأسئلة الشائعة في الصفحة الرئيسية إذا كانت متاحة
     if (!empty($page_meta['faqs'])) {
         $faq_entities = [];

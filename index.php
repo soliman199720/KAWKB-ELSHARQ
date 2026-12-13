@@ -2,9 +2,9 @@
 require_once __DIR__ . '/includes/config.php';
 
 $page_meta = [
-    'title' => 'شركة كوكب الشرق لتركيب الأدوات الصحية وتسليك المجاري في الكويت | خدمة 24 ساعة',
-    'description' => 'شركة كوكب الشرق لتركيب الأدوات الصحية وتسليك المجاري في الكويت 24 ساعة. فني صحي لتركيب الأدوات الصحية وتسليك البلاعات بالضغط وكشف الانسداد بالكاميرا بدون تكسير في جميع مناطق الكويت.',
-    'keywords' => 'شركة تركيب ادوات صحية الكويت, تركيب ادوات صحية الكويت, فني صحي الكويت, سباك صحي الكويت, شركة تسليك مجاري الكويت, تسليك مجاري الكويت, تسليك بلاعات الكويت, فني تسليك مجاري الكويت, تسليك مجاري بالضغط, تنظيف جورة السرداب, تسليك مجاري حولي, تسليك مجاري الجهراء, تسليك مجاري الفروانية, تسليك مجاري الأحمدي, تركيب ادوات صحية حولي, تركيب ادوات صحية الفروانية',
+    'title' => 'تسليك مجاري في الكويت 24 ساعة | ' . SITE_NAME,
+    'description' => 'تسليك مجاري في الكويت 24 ساعة بدون تكسير مع تسليك مجاري الكويت - كوكب الشرق لتركيب الأدوات الصحية. نصل لجميع محافظات الكويت خلال 30 دقيقة بأحدث مكائن الضغط وكشف الانسداد بالكاميرا وفني صحي محترف.',
+    'keywords' => 'تسليك مجاري في الكويت, تسليك مجاري الكويت, شركة تسليك مجاري الكويت, فني تسليك مجاري الكويت, تسليك بلاعات الكويت, تسليك مجاري بالضغط, تنظيف جورة السرداب, كوكب الشرق لتركيب الأدوات الصحية, تركيب ادوات صحية الكويت, فني صحي الكويت, سباك صحي الكويت, تسليك مجاري حولي, تسليك مجاري الجهراء, تسليك مجاري الفروانية, تسليك مجاري الأحمدي, تسليك مجاري العاصمة, تسليك مجاري مبارك الكبير',
     'path' => '/',
     'faqs' => $faqs_list,
 ];
@@ -25,9 +25,9 @@ require_once __DIR__ . '/includes/header.php';
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?> — خدمة 24 ساعة في الكويت
             </div>
-            <h1 class="hero-anim-title">أفضل شركة <span>تركيب أدوات صحية وتسليك مجاري</span> في الكويت بدون تكسير</h1>
+            <h1 class="hero-anim-title">أفضل شركة <span>تسليك مجاري في الكويت</span> وتركيب الأدوات الصحية بدون تكسير</h1>
             <p class="hero-desc hero-anim-desc">
-                في <strong class="desc-highlight"><?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?></strong> نوفر لك أمهر فني صحي لتركيب جميع الأدوات الصحية وتسليك المجاري والبلاعات في دولة الكويت <strong class="desc-highlight">خلال 30 دقيقة</strong> بأحدث مكائن الضغط وكاميرات الفحص مع ضمان شامل.
+                مع <strong class="desc-highlight"><?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?></strong> يصلك أمهر فني تسليك مجاري وفني صحي في جميع محافظات الكويت <strong class="desc-highlight">خلال 30 دقيقة</strong> بأحدث مكائن الضغط وكاميرات الفحص مع ضمان شامل.
             </p>
             <div class="hero-actions hero-actions-centered">
                 <a href="tel:<?= PHONE_RAW ?>" class="btn btn-cta">اتصل الآن: <?= PHONE_DISPLAY ?></a>
@@ -74,9 +74,9 @@ require_once __DIR__ . '/includes/header.php';
     <section class="section" id="services">
         <div class="container">
             <div class="section-header reveal">
-                <span class="section-tag">حلول شاملة للأدوات الصحية والصرف الصحي</span>
-                <h2>خدمات تركيب الأدوات الصحية وتسليك المجاري في الكويت</h2>
-                <p>نجمع بين تركيب وصيانة الأدوات الصحية وأحدث تكنولوجيا تسليك المجاري ومعالجة مشاكل الصرف الصحي في المنازل، الفلل، السراديب، والمطاعم.</p>
+                <span class="section-tag">حلول شاملة لتسليك المجاري والأدوات الصحية</span>
+                <h2>خدمات تسليك المجاري في الكويت وتركيب الأدوات الصحية</h2>
+                <p>نقدم أحدث تكنولوجيا تسليك المجاري ومعالجة مشاكل الصرف الصحي، إلى جانب تركيب وصيانة جميع الأدوات الصحية في المنازل، الفلل، السراديب، والمطاعم.</p>
             </div>
 
             <div class="services-grid">
@@ -182,6 +182,10 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="coverage-body">
                         <h3>العاصمة وحولي</h3>
                         <p>خدمة فورية للفلل، الشقق، والمجمعات السكنية والتجارية بأحدث معدات الضغط بدون تكسير.</p>
+                        <div class="coverage-card-links">
+                            <a href="capital.php" class="service-link">تسليك مجاري العاصمة &larr;</a>
+                            <a href="hawalli.php" class="service-link">تسليك مجاري حولي &larr;</a>
+                        </div>
                     </div>
                 </article>
 
@@ -193,6 +197,10 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="coverage-body">
                         <h3>الفروانية والجهراء</h3>
                         <p>فحص بالكاميرا وتسليك البلاعات والمناهيل الرئيسية بسرعة فائقة وعلى مدار الساعة.</p>
+                        <div class="coverage-card-links">
+                            <a href="farwaniya.php" class="service-link">تسليك مجاري الفروانية &larr;</a>
+                            <a href="jahra.php" class="service-link">تسليك مجاري الجهراء &larr;</a>
+                        </div>
                     </div>
                 </article>
 
@@ -204,7 +212,71 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="coverage-body">
                         <h3>الأحمدي ومبارك الكبير</h3>
                         <p>تنظيف جورة السرداب، صيانة المضخات، وفتح بواليع المطابخ والحمامات بضمان شامل.</p>
+                        <div class="coverage-card-links">
+                            <a href="ahmadi.php" class="service-link">تسليك مجاري الأحمدي &larr;</a>
+                            <a href="mubarak.php" class="service-link">تسليك مجاري مبارك الكبير &larr;</a>
+                        </div>
                     </div>
+                </article>
+            </div>
+
+            <!-- تبويبات جميع محافظات ومناطق الكويت للسيو المحلي -->
+            <div class="gov-tabs-wrap reveal">
+                <div class="gov-tabs" role="tablist" aria-label="محافظات الكويت">
+                    <?php foreach ($kuwait_governorates as $idx => $gov): ?>
+                        <button type="button" class="gov-tab <?= $idx === 0 ? 'active' : '' ?>" data-gov="<?= htmlspecialchars($gov['id'], ENT_QUOTES, 'UTF-8') ?>" role="tab">
+                            <?= htmlspecialchars($gov['name'], ENT_QUOTES, 'UTF-8') ?>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+
+                <?php foreach ($kuwait_governorates as $idx => $gov): ?>
+                    <?php $g_short = str_replace('محافظة ', '', $gov['name']); ?>
+                    <div class="gov-panel <?= $idx === 0 ? 'active' : '' ?>" id="gov-<?= htmlspecialchars($gov['id'], ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="gov-panel-head">
+                            <h3>خدمات تسليك المجاري والأدوات الصحية في <?= htmlspecialchars($gov['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <a href="<?= htmlspecialchars($gov['id'], ENT_QUOTES, 'UTF-8') ?>.php" class="btn btn-cta gov-panel-btn">صفحة <?= htmlspecialchars($g_short, ENT_QUOTES, 'UTF-8') ?> &larr;</a>
+                        </div>
+                        <div class="areas-chips-grid">
+                            <?php foreach ($gov['areas'] as $area): ?>
+                                <a href="<?= htmlspecialchars($gov['id'], ENT_QUOTES, 'UTF-8') ?>.php" class="area-chip">تسليك مجاري <?= htmlspecialchars($area, ENT_QUOTES, 'UTF-8') ?></a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إرشادي: علامات انسداد المجاري ومتى تحتاج فني طوارئ -->
+    <section class="section section-dark" id="signs">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">دليل سريع لأهالي الكويت</span>
+                <h2>متى تحتاج فني تسليك مجاري طارئ فوراً؟</h2>
+                <p>التدخل المبكر باستخدام ماكينة السبرنج أو ضغط الماء والهواء يحميك من طفح البواليع وتكاليف التكسير.</p>
+            </div>
+
+            <div class="signs-grid">
+                <article class="sign-card reveal">
+                    <span class="sign-num">01</span>
+                    <h3>بطء تصريف المياه</h3>
+                    <p>تجمع المياه في مغسلة المطبخ أو بالوعة الحمام والشاور دليل مباشر على تراكم الدهون والرواسب داخل البايب.</p>
+                </article>
+                <article class="sign-card reveal">
+                    <span class="sign-num">02</span>
+                    <h3>أصوات غرغرة في البواليع</h3>
+                    <p>سماع صوت فقاعات أو غرغرة عند سحب السيفون يعني وجود انسداد جزئي في الخط الرئيسي للصرف الصحي.</p>
+                </article>
+                <article class="sign-card reveal">
+                    <span class="sign-num">03</span>
+                    <h3>روائح كريهة مستمرة</h3>
+                    <p>انبعاث روائح مزعجة من الصفايات أو السرداب يستدعي فحص وشفط وتنظيف جورة السرداب والبيارات وتعقيمها.</p>
+                </article>
+                <article class="sign-card reveal">
+                    <span class="sign-num">04</span>
+                    <h3>ارتداد أو طفح المياه</h3>
+                    <p>خروج المياه من بالوعة الأرضية عند تشغيل الغسالة يعني حالة طوارئ تتطلب فني تسليك مجاري بالضغط فوراً.</p>
                 </article>
             </div>
         </div>
@@ -215,7 +287,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-tag">إجابات واضحة وسريعة</span>
-                <h2>الأسئلة الشائعة حول تركيب الأدوات الصحية وتسليك المجاري في الكويت</h2>
+                <h2>الأسئلة الشائعة حول تسليك المجاري في الكويت وتركيب الأدوات الصحية</h2>
                 <p>كل ما تحتاج معرفته عن خدماتنا، سرعة الوصول، والأسعار.</p>
             </div>
 
@@ -298,8 +370,8 @@ require_once __DIR__ . '/includes/header.php';
         <div class="container">
             <div class="cta-banner reveal">
                 <div>
-                    <h2>هل تحتاج فني أدوات صحية أو تسليك مجاري طارئ في الكويت؟</h2>
-                    <p>لا تنتظر تفاقم المشكلة! تواصل مع <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?> الآن ليصلك أقرب فني صحي وتسليك مجاري في الكويت خلال دقائق.</p>
+                    <h2>هل تحتاج فني تسليك مجاري أو تركيب أدوات صحية طارئ في الكويت؟</h2>
+                    <p>لا تنتظر تفاقم المشكلة! تواصل مع <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?> الآن ليصلك أقرب فني تسليك مجاري وفني صحي في الكويت خلال دقائق.</p>
                 </div>
                 <div class="cta-banner-actions">
                     <a href="tel:<?= PHONE_RAW ?>" class="btn btn-cta">اتصل الآن: <?= PHONE_DISPLAY ?></a>

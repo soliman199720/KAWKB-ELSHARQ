@@ -4,7 +4,7 @@
             <div class="footer-col">
                 <div class="footer-brand">
                     <strong><?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?></strong>
-                    <p>الشركة الرائدة في تركيب الأدوات الصحية وتسليك المجاري والبلاعات وتنظيف جورة السرداب وكشف الانسداد بالكاميرا في جميع أنحاء دولة الكويت على مدار 24 ساعة.</p>
+                    <p>الشركة الرائدة في تسليك المجاري والبلاعات وتركيب الأدوات الصحية وتنظيف جورة السرداب وكشف الانسداد بالكاميرا في جميع أنحاء دولة الكويت على مدار 24 ساعة.</p>
                 </div>
                 <div class="footer-badges">
                     <span class="badge-pill">خدمة 24 ساعة</span>
@@ -17,7 +17,7 @@
                 <h3>روابط سريعة</h3>
                 <ul class="footer-links">
                     <li><a href="index.php">الرئيسية</a></li>
-                    <li><a href="services.php">خدمات الأدوات الصحية وتسليك المجاري</a></li>
+                    <li><a href="services.php">خدمات تسليك المجاري والأدوات الصحية</a></li>
                     <li><a href="index.php#areas">مناطق التغطية في الكويت</a></li>
                     <li><a href="index.php#faq">الأسئلة الشائعة</a></li>
                     <li><a href="contact.php">طلب فني طوارئ</a></li>
@@ -28,7 +28,7 @@
                 <h3>محافظات الكويت</h3>
                 <ul class="footer-links">
                     <?php foreach ($kuwait_governorates as $gov): ?>
-                        <li><a href="index.php#areas"><?= htmlspecialchars($gov['name'], ENT_QUOTES, 'UTF-8') ?></a></li>
+                        <li><a href="<?= htmlspecialchars($gov['id'], ENT_QUOTES, 'UTF-8') ?>.php">تسليك مجاري <?= htmlspecialchars(str_replace('محافظة ', '', $gov['name']), ENT_QUOTES, 'UTF-8') ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
@@ -45,7 +45,7 @@
 
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
-                <p>&copy; <?= date('Y') ?> <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?> - جميع الحقوق محفوظة | خدمة تركيب أدوات صحية وتسليك مجاري دولة الكويت</p>
+                <p>&copy; <?= date('Y') ?> <?= htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8') ?> - جميع الحقوق محفوظة | خدمة تسليك مجاري في الكويت وتركيب أدوات صحية</p>
             </div>
         </div>
     </footer>

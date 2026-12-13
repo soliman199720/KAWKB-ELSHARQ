@@ -1,0 +1,24 @@
+# تحسين السرعة والسيو التقني - kawkbelshraq.com
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # تحويل الزوار إلى HTTPS تلقائياً على الاستضافة
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} !^localhost [NC]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+</IfModule>
+
+# ضغط الملفات لتسريع التحميل (GZIP)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# تخزين الملفات الثابتة مؤقتاً في المتصفح (Browser Caching)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
