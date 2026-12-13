@@ -14,6 +14,7 @@ function render_seo_head($page_meta) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="google-site-verification" content="4sBrmqVYzgu1uXPXVU4ARGCAYG0W_nGGYyNREU464oU">
 
     <!-- السيو الأساسي -->
     <title><?= $title ?></title>
